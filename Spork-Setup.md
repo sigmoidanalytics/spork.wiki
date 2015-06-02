@@ -75,5 +75,7 @@ This is usually seen in yarn. Try adding additional udf jars to PIG_OPTS like
 export PIG_JAR=/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar
 
 
+###Performance tuning steps
 
+--TODO--
 
