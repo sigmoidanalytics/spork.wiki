@@ -11,13 +11,27 @@
     export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
     export HADOOP_USER_CLASSPATH_FIRST="true"
     export PIG_HOME=/root/pig
-    export SPARK_PIG_JAR=$PIG_HOME/legacy/pig-0.14.0-SNAPSHOT-withouthadoop-h2.jar 
-    export SPARK_HOME=/usr/lib/spark
     export SPARK_MASTER=local    # OR spark://localhost:7077 OR yarn-client 
 
 ## Running Pig Script in spark mode 
 
     bin/pig -x spark 
+
+## Run sample script
+
+Put data into hdfs
+
+    hadoop fs -mkdir /pig-test/input/
+    hadoop fs -put ./tutorial/data/excite-small.log /pig-test/input/
+
+Start pig and paste the script
+
+    bin/pig -x spark
+    raw = LOAD '/pig-test/input/excite-small.log' USING PigStorage('\t') AS (user: chararray, time:chararray, query:chararray);
+    queries = FOREACH raw GENERATE query;
+    distinct_queries = DISTINCT queries;
+    STORE distinct_queries INTO '/pig-test/output/';
+
 
 ## Running Pig Script in Embedded mode
 
@@ -76,4 +90,3 @@ export PIG_JAR=/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar
 ###Performance tuning steps
 
 --TODO--
-
