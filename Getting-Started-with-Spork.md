@@ -33,7 +33,7 @@ Start pig and paste the script
     STORE distinct_queries INTO '/pig-test/output/';
 
 
-## Common issues and their solutions
+## Common issues
 
 **1. java.lang.IllegalStateException: unread block data**
 
