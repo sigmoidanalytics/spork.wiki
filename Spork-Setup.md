@@ -49,9 +49,9 @@ Start pig and paste the script
         }
     }
 ### Steps to run code:
-    javac -cp "/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar" Test.java
+    javac -cp "$PIG_HOME/build/pig-0.14.0-SNAPSHOT.jar" Test.java
     jar -cvf script.jar Test.class
-    export HADOOP_CLASSPATH=/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar:/usr/lib/spark/assembly/lib/spark-assembly-1.1.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar:/root/spork_sg/build/ivy/lib/Pig/*
+    export HADOOP_CLASSPATH=$PIG_HOME/build/pig-0.14.0-SNAPSHOT.jar:/usr/lib/spark/assembly/lib/spark-assembly-1.1.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar:$PIG_HOME/build/ivy/lib/Pig/*
     hadoop jar script.jar Test
 
 ## Setting up spork on CDH yarn
@@ -79,12 +79,12 @@ If still facing the issue then try specifying full class with package name(e.g.:
 
 
 This is usually seen in yarn. Try adding additional udf jars to PIG_OPTS like
-    export PIG_OPTS="-Dspark.yarn.dist.files=/root/spork_sg/legacy/pig-0.14.0-SNAPSHOT-withouthadoop-h2.jar,/root/spork_sg/lib/pig-udfs-new.jar"
+    export PIG_OPTS="-Dspark.yarn.dist.files=$PIG_HOME/legacy/pig-0.14.0-SNAPSHOT-withouthadoop-h2.jar,$PIG_HOME/lib/pig-udfs-new.jar"
 
 **Issue:**Error creating job configuration
 
 
-export PIG_JAR=/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar
+export PIG_JAR=$PIG_HOME/build/pig-0.14.0-SNAPSHOT.jar
 
 
 ###Performance tuning steps
