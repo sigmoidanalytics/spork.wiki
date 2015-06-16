@@ -59,7 +59,7 @@ Start pig and paste the script
 ### Apart from above mentioned env's add these 
 
     export SPARK_MASTER=yarn-client
-    export PIG_CLASSPATH=/usr/lib/spark/assembly/lib/spark-assembly-1.1.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar
+    export PIG_CLASSPATH=$SPARK_HOME/assembly/lib/spark-assembly-1.1.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar
 
 
 ## Common issues and their solutions
