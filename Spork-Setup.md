@@ -21,20 +21,19 @@
 
 ## Running Pig Script in Embedded mode
 
-`import java.io.IOException;`
-`import org.apache.pig.PigServer;`
-`public class Test {`
-    `public static void main(String[] args)`
-    `{`
-   	 `try {`
-   		 `PigServer ps=new PigServer("spark");`
-   		 `ps.registerScript("script.pig");``
-   	 `} catch (IOException e) {`
-   		 `e.printStackTrace();`
-   	 `}`
-    `}`
-`}`
-
+    import java.io.IOException;
+    import org.apache.pig.PigServer;
+    public class Test {
+        public static void main(String[] args)
+        {
+         try {
+             PigServer ps=new PigServer("spark");
+             ps.registerScript("script.pig");
+         } catch (IOException e) {
+             e.printStackTrace();
+         }
+        }
+    }
 ### Steps to run code:
     javac -cp "/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar" Test.java
     jar -cvf script.jar Test.class
