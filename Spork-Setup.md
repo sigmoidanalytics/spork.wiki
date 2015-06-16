@@ -1,10 +1,8 @@
 
 ## Setting up spork 
 
-    git clone https://github.com/apache/pig -b spark (Spark 1.3.0)
-    git checkout ee9cce3079ce3f7fb1fceb5a334c98d5d44d4426 (Spark 1.2.0)
-    export JAVA_HOME=/usr/lib/jvm/java-7-oracle-cloudera
-    ant  -Dhadoopversion=23 jar
+    git clone https://github.com/apache/pig -b spark    # Uses Spark-1.3.0
+    ant -Dhadoopversion=23 jar
 
 ## Environment Variables required:
 
@@ -15,7 +13,7 @@
     export PIG_HOME=/root/pig
     export SPARK_PIG_JAR=$PIG_HOME/legacy/pig-0.14.0-SNAPSHOT-withouthadoop-h2.jar 
     export SPARK_HOME=/usr/lib/spark
-    export SPARK_MASTER=local | spark://localhost:7077 | yarn-client 
+    export SPARK_MASTER=local    # OR spark://localhost:7077 OR yarn-client 
 
 ## Running Pig Script in spark mode 
 
@@ -30,12 +28,13 @@
     `{`
    	 `try {`
    		 `PigServer ps=new PigServer("spark");`
-   		 `ps.registerScript("script.pig");`
+   		 `ps.registerScript("script.pig");``
    	 `} catch (IOException e) {`
    		 `e.printStackTrace();`
    	 `}`
     `}`
 `}`
+
 ### Steps to run code:
     javac -cp "/root/spork_sg/build/pig-0.14.0-SNAPSHOT.jar" Test.java
     jar -cvf script.jar Test.class
