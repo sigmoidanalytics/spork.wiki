@@ -1,7 +1,8 @@
 
 ## Setting up spork 
 
-    git clone https://github.com/apache/pig -b spark    # Uses Spark-1.3.0
+    git clone https://github.com/apache/pig -b spark       # Uses Spark-1.3.0
+    git checkout ee9cce3079ce3f7fb1fceb5a334c98d5d44d4426  # Uses Spark-1.2.0
     ant -Dhadoopversion=23 jar
 
 ## Environment Variables required:
@@ -51,7 +52,7 @@ Start pig and paste the script
 ### Steps to run code:
     javac -cp "$PIG_HOME/build/pig-0.14.0-SNAPSHOT.jar" Test.java
     jar -cvf script.jar Test.class
-    export HADOOP_CLASSPATH=$PIG_HOME/build/pig-0.14.0-SNAPSHOT.jar:/usr/lib/spark/assembly/lib/spark-assembly-1.1.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar:$PIG_HOME/build/ivy/lib/Pig/*
+    export HADOOP_CLASSPATH=$PIG_HOME/build/pig-0.14.0-SNAPSHOT.jar:/usr/lib/spark/assembly/lib/spark-assembly-1.2.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar:$PIG_HOME/build/ivy/lib/Pig/*
     hadoop jar script.jar Test
 
 ## Setting up spork on CDH yarn
@@ -59,7 +60,7 @@ Start pig and paste the script
 ### Apart from above mentioned env's add these 
 
     export SPARK_MASTER=yarn-client
-    export PIG_CLASSPATH=$SPARK_HOME/assembly/lib/spark-assembly-1.1.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar
+    export PIG_CLASSPATH=$SPARK_HOME/assembly/lib/spark-assembly-1.2.0-cdh5.2.0-hadoop2.5.0-cdh5.2.0.jar
 
 
 ## Common issues and their solutions
